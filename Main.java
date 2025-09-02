@@ -27,11 +27,17 @@ class Main {
         datos = new int[cantidad][10];
 
         for(int i = 0; i < cantidad; i++){
-            System.out.println("PERSONA " + (i + 1));
+            System.out.println("PERSONA #" + (i + 1));
             for(int j = 0; j < 10; j++){
-                System.out.println("Ingrese la puntuacion para la pelicula: " + peliculas[j]);
+                do {
+                 System.out.println("Ingrese la puntuacion para la pelicula (1 a 5): " + peliculas[j]);
                 puntuacion = entrada.nextInt();
+                if (puntuacion < 1 || puntuacion > 5) {
+                    System.out.println("Puntuación inválida. Debe estar entre 1 y 5.");
+                }
+            } while (puntuacion < 1 || puntuacion > 5);
                 datos[i][j] = puntuacion;
+
             }
         }
 
@@ -64,6 +70,15 @@ class Main {
         for(int j = 0; j < 10; j++){
             System.out.println(peliculas[j] + " " + promedios[j]);
         }
+
+        System.out.println("\nGráfica de puntuaciones promedio:");
+        for(int j = 0; j < 10; j++){
+            System.out.print(peliculas[j] + ": ");
+            for(int k = 0; k < (int)promedios[j]; k++){
+                System.out.print("*");
+            }
+        System.out.println();
+    }
 
         System.out.println("\n Película con mayor puntuación promedio: " + peliculas[indiceMayor] + " (" + mayor + ")");
         System.out.println(" Película con menor puntuación promedio: " + peliculas[indiceMenor] + " (" + menor + ")");
