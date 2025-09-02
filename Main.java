@@ -1,59 +1,64 @@
 import java.util.Scanner;
 
-class Main {
-    public static void main (String []args){
+public class Main {
+    public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
 
-        String[] peliculas = new String[10];
+        String[] peliculas = {
+            "DUMBO", "EL CONJURO", "EL ARO", "SCARFACE", "CARS",
+            "TOY STORY", "LA MONJA", "WANTED", "TRANSFORMERS", "CREPUSCULO"
+        };
 
-        peliculas[0] = "DUMBO";
-        peliculas[1] = "EL CONJURO";
-        peliculas[2] = "EL ARO";
-        peliculas[3] = "SCARFACE";
-        peliculas[4] = "CARS";
-        peliculas[5] = "TOY STORY";
-        peliculas[6] = "LA MONJA";
-        peliculas[7] = "WANTED";
-        peliculas[8] = "TRANSFORMERS LA UNO";
-        peliculas[9] = "CREPUSCULO";
+        System.out.print("¿Cuántas personas van a votar? ");
+        int personas = entrada.nextInt();
 
+        int[][] votos = new int[personas][peliculas.length];
+        int[] totalPorPelicula = new int[peliculas.length];
 
-        int [][] datos;
-
-        int carnet;
-
-        int cantidad;
-
-        int puntuacion;
-
-        String nombre;
-
-        System.out.println("INGRESE SU NOMBRE: ");
-        nombre = entrada.next();
-
-        System.out.println("BIENVENIDO " + nombre + " AL SISTEMA DE CALIFICACION DE PELICULAS");
-
-        System.out.println("Identifiquese con su carnet:");
-        carnet = entrada.nextInt();
-
-        System.out.println("Cuantas personas calificarán las peliculas? ");
-        cantidad = entrada.nextInt();
-
-        datos = new int [cantidad][10];
-
-        for(int i = 0; i< cantidad; i ++){
-            System.out.println("PERSONA "+ (i + 1));
-            for(int j = 0; j < 10; j++){
-                System.out.println("Ingrese la puntuacion para la pelicula: " + peliculas[j]);
-
-                puntuacion = entrada.nextInt();
-                
-                datos[i][j] = puntuacion;
-
+   
+        for (int i = 0; i < personas; i++) {
+            System.out.println("\nPersona #" + (i + 1));
+            for (int j = 0; j < peliculas.length; j++) {
+                int voto;
+                do {
+                    System.out.print("Puntuación para \"" + peliculas[j] + "\" (1 a 5): ");
+                    voto = entrada.nextInt();
+                    if (voto < 1 || voto > 5) {
+                        System.out.println("Puntuación inválida. Intente de nuevo.");
+                    }
+                } while (voto < 1 || voto > 5);
+                votos[i][j] = voto;
+                totalPorPelicula[j] += voto;
             }
-
         }
 
+        
+        System.out.println("\nResultados:");
+        int indiceMayor = 0;
+        int indiceMenor = 0;
 
+        for (int i = 0; i < peliculas.length; i++) {
+            double promedio = (double) totalPorPelicula[i] / personas;
+            System.out.println(peliculas[i] + " - Total puntos: " + totalPorPelicula[i] + ", Promedio: " + promedio);
+
+        
+            System.out.print("Gráfico: ");
+            int estrellas = (int)(promedio + 0.5); 
+            for (int j = 0; j < estrellas; j++) {
+                System.out.print("*");
+            }
+            System.out.println("");
+
+            if (totalPorPelicula[i] > totalPorPelicula[indiceMayor]) {
+                indiceMayor = i;
+            }
+            if (totalPorPelicula[i] < totalPorPelicula[indiceMenor]) {
+                indiceMenor = i;
+            }
+        }
+
+      
+        System.out.println("\nPelícula más votada: " + peliculas[indiceMayor] + " (" + totalPorPelicula[indiceMayor] + " puntos)");
+        System.out.println("Película menos votada: " + peliculas[indiceMenor] + " (" + totalPorPelicula[indiceMenor] + " puntos)");
     }
 }
