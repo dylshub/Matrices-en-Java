@@ -26,6 +26,12 @@ class Main {
 
         int puntuacion;
 
+        String nombre;
+
+        System.out.println("INGRESE SU NOMBRE: ");
+        nombre = entrada.next();
+
+        System.out.println("BIENVENIDO " + nombre + " AL SISTEMA DE CALIFICACION DE PELICULAS");
 
         System.out.println("Identifiquese con su carnet:");
         carnet = entrada.nextInt();
