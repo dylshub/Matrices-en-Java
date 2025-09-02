@@ -4,56 +4,68 @@ class Main {
     public static void main (String []args){
         Scanner entrada = new Scanner(System.in);
 
-        String[] peliculas = new String[10];
+        String[] peliculas = {
+            "DUMBO", "EL CONJURO", "EL ARO", "SCARFACE", "CARS",
+            "TOY STORY", "LA MONJA", "WANTED", "TRANSFORMERS LA UNO", "CREPUSCULO"
+        };
 
-        peliculas[0] = "DUMBO";
-        peliculas[1] = "EL CONJURO";
-        peliculas[2] = "EL ARO";
-        peliculas[3] = "SCARFACE";
-        peliculas[4] = "CARS";
-        peliculas[5] = "TOY STORY";
-        peliculas[6] = "LA MONJA";
-        peliculas[7] = "WANTED";
-        peliculas[8] = "TRANSFORMERS LA UNO";
-        peliculas[9] = "CREPUSCULO";
-
-
-        int [][] datos;
-
-        int carnet;
-
-        int cantidad;
-
-        int puntuacion;
-
+        int[][] datos;
+        int carnet, cantidad, puntuacion;
         String nombre;
 
         System.out.println("INGRESE SU NOMBRE: ");
         nombre = entrada.next();
 
-        System.out.println("BIENVENIDO " + nombre + " AL SISTEMA DE CALIFICACION DE PELICULAS");
-
+        System.out.println("BIENVENIDO " + nombre);
+        System.out.println("AL SISTEMA DE CALIFICACION DE PELICULAS");
         System.out.println("Identifiquese con su carnet:");
         carnet = entrada.nextInt();
 
         System.out.println("Cuantas personas calificarán las peliculas? ");
         cantidad = entrada.nextInt();
 
-        datos = new int [cantidad][10];
+        datos = new int[cantidad][10];
 
-        for(int i = 0; i< cantidad; i ++){
-            System.out.println("PERSONA "+ (i + 1));
+        for(int i = 0; i < cantidad; i++){
+            System.out.println("PERSONA " + (i + 1));
             for(int j = 0; j < 10; j++){
                 System.out.println("Ingrese la puntuacion para la pelicula: " + peliculas[j]);
-
                 puntuacion = entrada.nextInt();
-                
                 datos[i][j] = puntuacion;
-
             }
-
         }
 
+        double[] promedios = new double[10];
+        for(int j = 0; j < 10; j++){
+            int suma = 0;
+            for(int i = 0; i < cantidad; i++){
+                suma += datos[i][j];
+            }
+            promedios[j] = (double)suma / cantidad;
+        }
 
+        double mayor = promedios[0];
+        double menor = promedios[0];
+        int indiceMayor = 0;
+        int indiceMenor = 0;
+
+        for(int j = 1; j < 10; j++){
+            if(promedios[j] > mayor){
+                mayor = promedios[j];
+                indiceMayor = j;
+            }
+            if(promedios[j] < menor){
+                menor = promedios[j];
+                indiceMenor = j;
+            }
+        }
+
+        System.out.println("\nPromedios de las películas:");
+        for(int j = 0; j < 10; j++){
+            System.out.println(peliculas[j] + " " + promedios[j]);
+        }
+
+        System.out.println("\n Película con mayor puntuación promedio: " + peliculas[indiceMayor] + " (" + mayor + ")");
+        System.out.println(" Película con menor puntuación promedio: " + peliculas[indiceMenor] + " (" + menor + ")");
     }
 }
